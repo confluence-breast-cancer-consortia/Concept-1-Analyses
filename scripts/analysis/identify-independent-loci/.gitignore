@@ -1,0 +1,20 @@
+# DNAnexus build artifacts (staged by build.sh, should not be committed)
+dnanexus/resources/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# SLURM logs
+identify_loci_*.out
+identify_loci_*.err
+slurm-*.out
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*~

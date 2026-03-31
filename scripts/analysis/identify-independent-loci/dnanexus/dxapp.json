@@ -1,0 +1,85 @@
+{
+  "name": "identify_independent_loci",
+  "title": "Identify Independent GWAS Loci",
+  "summary": "Greedy forward selection of independent GWAS loci using distance, R², and D' criteria. Requires pre-computed LD file (e.g. from Swiss Army Knife + plink).",
+  "version": "1.0.0",
+  "inputSpec": [
+    {
+      "name": "sigres_file",
+      "label": "Significant results file",
+      "class": "file",
+      "help": "Tab-delimited file with columns: MarkerName, Chromosome, Position, P-value, metaltype"
+    },
+    {
+      "name": "ref_bim",
+      "label": "Reference panel .bim",
+      "class": "file",
+      "patterns": ["*.bim"],
+      "help": "Only the .bim is needed (for SNP overlap check); .bed/.fam are not required"
+    },
+    {
+      "name": "ld_file",
+      "label": "Pre-computed LD file",
+      "class": "file",
+      "help": "Output of plink --r2 dprime (e.g. merged_ref.ld_pairs_5mb.ld)"
+    },
+    {
+      "name": "metaltype",
+      "label": "Metal type filter",
+      "class": "string",
+      "default": "Pooled",
+      "optional": true
+    },
+    {
+      "name": "dist_kb",
+      "label": "Distance cutoff (kb)",
+      "class": "int",
+      "default": 500,
+      "optional": true
+    },
+    {
+      "name": "r2_max",
+      "label": "R² threshold",
+      "class": "float",
+      "default": 0.1,
+      "optional": true
+    },
+    {
+      "name": "dp_max",
+      "label": "D' threshold",
+      "class": "float",
+      "default": 0.3,
+      "optional": true
+    },
+    {
+      "name": "outprefix",
+      "label": "Output prefix",
+      "class": "string",
+      "default": "result",
+      "optional": true
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "output_files",
+      "label": "Output files",
+      "class": "array:file"
+    }
+  ],
+  "runSpec": {
+    "interpreter": "bash",
+    "file": "src/run_identify_loci.sh",
+    "systemRequirements": {
+      "main": {
+        "instanceType": "mem2_ssd1_v2_x4"
+      }
+    },
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0",
+    "execDepends": [
+      {"name": "r-base"},
+      {"name": "r-cran-data.table"}
+    ]
+  }
+}
