@@ -155,6 +155,7 @@ dx run /applets/identify_independent_loci \
   -imetaltype=Pooled \
   -ioutprefix=Mar20 \
   --instance-type mem2_ssd1_v2_x4 \
+  --priority high \
   --destination /results/ \
   -y
 ```
