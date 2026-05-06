@@ -1,0 +1,21 @@
+# Applet binaries fetched at build time -- do not commit
+dnanexus/resources/usr/local/bin/gcta64
+dnanexus/resources/usr/local/bin/plink
+dnanexus/resources/usr/local/bin/conditional_analysis_overall.R
+
+# DNAnexus build artifacts
+dnanexus/.dx-applet-built
+
+# Run scratch
+*.log
+*.tmp.*
+.running.lock
+intermediates/
+logs/
+cojo_*/
+
+# R / editor
+.Rhistory
+.Rproj.user/
+.DS_Store
+*~

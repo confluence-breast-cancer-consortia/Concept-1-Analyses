@@ -1,0 +1,258 @@
+{  
+  "name": "conditional_analysis_cojo",
+  "title": "Conditional Independence Analysis (GCTA-COJO)",
+  "summary": "Per-SNP conditional independence analysis of GWAS lead variants using GCTA-COJO with a PLINK 1.9 LD reference.",
+  "dxapi": "1.0.0",
+  "version": "0.1.0",
+  "inputSpec": [
+    {
+      "name": "selected",
+      "label": "Selected index variants TSV (cols: SNP, CHR, BP)",
+      "class": "file",
+      "patterns": [
+        "*.tsv",
+        "*.txt",
+        "*.tab"
+      ],
+      "optional": false
+    },
+    {
+      "name": "sumstats",
+      "label": "GWAS summary statistics file",
+      "class": "file",
+      "patterns": [
+        "*.tbl",
+        "*.tbl.Neff",
+        "*.tsv",
+        "*.txt",
+        "*.gz"
+      ],
+      "optional": false
+    },
+    {
+      "name": "ref_bed",
+      "label": "LD reference .bed",
+      "class": "file",
+      "patterns": [
+        "*.bed"
+      ],
+      "optional": false
+    },
+    {
+      "name": "ref_bim",
+      "label": "LD reference .bim",
+      "class": "file",
+      "patterns": [
+        "*.bim"
+      ],
+      "optional": false
+    },
+    {
+      "name": "ref_fam",
+      "label": "LD reference .fam",
+      "class": "file",
+      "patterns": [
+        "*.fam"
+      ],
+      "optional": false
+    },
+    {
+      "name": "window_bp",
+      "label": "Window around focal variant (bp)",
+      "class": "float",
+      "default": 2000000,
+      "optional": true
+    },
+    {
+      "name": "p_cond_threshold",
+      "label": "Conditional p-value threshold",
+      "class": "float",
+      "default": 0.000001,
+      "optional": true
+    },
+    {
+      "name": "max_f_miss",
+      "label": "Max F_MISS for conditioning SNPs",
+      "class": "float",
+      "default": 0.1,
+      "optional": true
+    },
+    {
+      "name": "threads",
+      "label": "Parallel workers",
+      "class": "int",
+      "default": 16,
+      "optional": true
+    },
+    {
+      "name": "col_snp",
+      "label": "Sumstats column: SNP ID",
+      "class": "string",
+      "default": "MarkerName",
+      "optional": true
+    },
+    {
+      "name": "col_a1",
+      "label": "Sumstats column: A1",
+      "class": "string",
+      "default": "Allele1",
+      "optional": true
+    },
+    {
+      "name": "col_a2",
+      "label": "Sumstats column: A2",
+      "class": "string",
+      "default": "Allele2",
+      "optional": true
+    },
+    {
+      "name": "col_freq",
+      "label": "Sumstats column: A1 frequency",
+      "class": "string",
+      "default": "Freq1",
+      "optional": true
+    },
+    {
+      "name": "col_b",
+      "label": "Sumstats column: effect size",
+      "class": "string",
+      "default": "Effect",
+      "optional": true
+    },
+    {
+      "name": "col_se",
+      "label": "Sumstats column: standard error",
+      "class": "string",
+      "default": "StdErr",
+      "optional": true
+    },
+    {
+      "name": "col_p",
+      "label": "Sumstats column: p-value",
+      "class": "string",
+      "default": "P-value",
+      "optional": true
+    },
+    {
+      "name": "col_n",
+      "label": "Sumstats column: sample size (effective N)",
+      "class": "string",
+      "default": "Neff",
+      "optional": true
+    },
+    {
+      "name": "col_chr",
+      "label": "Sumstats column: chromosome",
+      "class": "string",
+      "default": "Chromosome",
+      "optional": true
+    },
+    {
+      "name": "col_bp",
+      "label": "Sumstats column: position",
+      "class": "string",
+      "default": "Position",
+      "optional": true
+    },
+    {
+      "name": "output_prefix",
+      "label": "Prefix for output files (default: derived from selected basename)",
+      "class": "string",
+      "optional": true
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "results_all",
+      "label": "All conditional analysis results",
+      "class": "file",
+      "patterns": [
+        "*.conditional_independence_all.tsv"
+      ]
+    },
+    {
+      "name": "results_retained",
+      "label": "Conditionally independent variants",
+      "class": "file",
+      "patterns": [
+        "*.conditional_independence_retained.tsv"
+      ]
+    },
+    {
+      "name": "excluded",
+      "label": "Selected variants excluded from analysis",
+      "class": "file",
+      "patterns": [
+        "*.selected_excluded_from_cond.tsv"
+      ]
+    },
+    {
+      "name": "status_breakdown",
+      "label": "Status code counts",
+      "class": "file",
+      "patterns": [
+        "*.status_breakdown.tsv"
+      ]
+    },
+    {
+      "name": "run_log",
+      "label": "Main run log",
+      "class": "file",
+      "patterns": [
+        "*.conditional.log.txt"
+      ]
+    },
+    {
+      "name": "logs_archive",
+      "label": "Per-SNP GCTA logs (tar.gz)",
+      "class": "file",
+      "patterns": [
+        "*.logs.tar.gz"
+      ]
+    }
+  ],
+  "runSpec": {
+    "interpreter": "bash",
+    "file": "src/conditional_analysis.sh",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0",
+    "execDepends": [
+      {
+        "name": "r-base"
+      },
+      {
+        "name": "r-cran-data.table"
+      },
+      {
+        "name": "r-cran-optparse"
+      }
+    ],
+    "timeoutPolicy": {
+      "*": {
+        "hours": 12
+      }
+    }
+  },
+  "regionalOptions": {
+    "aws:us-east-1": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem1_ssd1_v2_x16"
+        }
+      }
+    },
+    "aws:eu-central-1": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem1_ssd1_v2_x16"
+        }
+      }
+    }
+  },
+  "access": {
+    "network": [
+      "*"
+    ]
+  }
+}
